@@ -615,7 +615,9 @@ class TestSerialisation:
         out = Simple.model_validate_json(simple.model_dump_json())
 
         assert simple.name == out.name
-        assert simple.elements == pytest.approx(out.elements)
+        assert {k: v.fraction for k, v in simple.elements} == pytest.approx({
+            k: v.fraction for k, v in out.elements
+        })
         assert simple.converters == out.converters
         assert (
             simple.density(test_condition)
